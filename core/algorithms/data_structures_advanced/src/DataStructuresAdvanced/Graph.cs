@@ -46,11 +46,21 @@ public sealed class Graph
         return true;
     }
 
+    // Manual lookup: the adjacency is scanned element by element.
+    private static bool HasNeighbor(List<int> neighbors, int label)
+    {
+        for (int index = 0; index < neighbors.Count; index++)
+        {
+            if (neighbors[index] == label) return true;
+        }
+        return false;
+    }
+
     public bool HasEdge(int u, int v)
     {
         GraphNode? source = FindVertex(u);
         if (source is null) return false;
-        return source.Neighbors.Contains(v);
+        return HasNeighbor(source.Neighbors, v);
     }
 
     public int[]? GetNeighbors(int u)
