@@ -13,6 +13,7 @@ Los módulos de esta fase usan **indicadores de fallo compatibles con el lenguaj
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `dotnet test` + **xUnit** (solución `.slnx`) | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `dotnet test` + **xUnit** (solución `.slnx`) | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `dotnet test` + **xUnit** (solución `.slnx`) | 3 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `dotnet test` + **xUnit** (solución `.slnx`) | 35 | ✅ |
 
 ---
 
@@ -46,20 +47,34 @@ algorithms/
 │   │       ├── UnitTest1.cs          # 4 tests xUnit
 │   │       └── DataStructuresBasics.Tests.csproj
 │   └── README.md
-└── data_structures_advanced/         # 07_Data_Structures_Advanced
-    ├── DataStructuresAdvanced.slnx   # Solución .NET
+├── data_structures_advanced/         # 07_Data_Structures_Advanced
+│   ├── DataStructuresAdvanced.slnx   # Solución .NET
+│   ├── src/
+│   │   └── DataStructuresAdvanced/
+│   │       ├── BinaryTree.cs         # BinaryTree (BST)
+│   │       ├── Graph.cs              # Graph no dirigido
+│   │       ├── GraphNode.cs          # Nodo de grafo con lista de adyacencia
+│   │       ├── Node.cs               # Tipo Node de conveniencia
+│   │       ├── TreeNode.cs           # Nodo de árbol binario
+│   │       └── DataStructuresAdvanced.csproj
+│   ├── test/
+│   │   └── DataStructuresAdvanced.Tests/
+│   │       ├── DataStructuresAdvancedTests.cs # 3 tests xUnit
+│   │       └── DataStructuresAdvanced.Tests.csproj
+│   ├── .gitignore
+│   └── README.md
+└── efficient_sort/                   # 08_Efficient_Sort
+    ├── EfficientSort.slnx            # Solución .NET
     ├── src/
-    │   └── DataStructuresAdvanced/
-    │       ├── BinaryTree.cs         # BinaryTree (BST)
-    │       ├── Graph.cs              # Graph no dirigido
-    │       ├── GraphNode.cs          # Nodo de grafo con lista de adyacencia
-    │       ├── Node.cs               # Tipo Node de conveniencia
-    │       ├── TreeNode.cs           # Nodo de árbol binario
-    │       └── DataStructuresAdvanced.csproj
+    │   └── EfficientSort/
+    │       ├── EfficientSort.cs      # QuickSort, MergeSort, HeapSort, RedBlackTreeSort y helpers
+    │       ├── RedBlackNode.cs       # Nodo LLRB propio
+    │       ├── RedBlackTree.cs       # Envoltorio opaco del árbol
+    │       └── EfficientSort.csproj
     ├── test/
-    │   └── DataStructuresAdvanced.Tests/
-    │       ├── DataStructuresAdvancedTests.cs # 3 tests xUnit
-    │       └── DataStructuresAdvanced.Tests.csproj
+    │   └── EfficientSort.Tests/
+    │       ├── EfficientSortTests.cs # 10 métodos xUnit (35 ejecuciones)
+    │       └── EfficientSort.Tests.csproj
     ├── .gitignore
     └── README.md
 ```
@@ -91,6 +106,9 @@ cd data_structures_basics && dotnet test DataStructuresBasics.slnx
 
 # Data Structures Advanced Tests
 cd data_structures_advanced && dotnet test DataStructuresAdvanced.slnx
+
+# Efficient Sort Tests
+cd efficient_sort && dotnet test EfficientSort.slnx
 ```
 
 ---
