@@ -111,6 +111,8 @@ public class EfficientSortTests
     [InlineData(new int[] { 4, 2, 1, 3 })]
     [InlineData(new int[] { 9, 8, 7, 6, 5, 4, 3 })]
     [InlineData(new int[] { 2, 2, 1, 3, 2 })]
+    [InlineData(new int[] { 1 })]
+    [InlineData(new int[] { })]
     public void TestHeapExtractionKeepsPrefixHeapAndSortedSuffix(int[] values)
     {
         var heap = EfficientSort.HeapBuild((int[])values.Clone());
@@ -157,6 +159,7 @@ public class EfficientSortTests
     {
         var calls = new (string Name, int N, int Root)[]
         {
+            ("zero n", 0, 0),
             ("negative root", 3, -1),
             ("root equal to n", 3, 3),
             ("n greater than size", 4, 0),
@@ -173,6 +176,15 @@ public class EfficientSortTests
         }
 
         Assert.True(EfficientSort.SiftDown(null, 0, 0) is null, "SiftDown of absent input should return absent");
+    }
+
+    [Fact]
+    public void TestHelpersReturnAbsentForAbsentInput()
+    {
+        Assert.True(EfficientSort.HeapBuild(null) is null, "HeapBuild(null) should return absent");
+        Assert.True(EfficientSort.RbInsert(null, 42) is null, "RbInsert(null, value) should return absent");
+        Assert.True(EfficientSort.RbToSequence(null) is null, "RbToSequence(null) should return absent");
+        Assert.True(EfficientSort.RbRoot(null) is null, "RbRoot(null) should return absent");
     }
 
     public static IEnumerable<object[]> TreeScenarios() =>
@@ -227,7 +239,7 @@ public class EfficientSortTests
         var right = Build(3, 2, 1);
         var combined = Build(3, 1, 2);
 
-        Assert.True(left.Key == 2 && left.Left?.Key == 1 && left.Left.IsRed, "inserting [1, 2] should rotate left to root 2 with red left child 1");
+        Assert.True(left.Key == 2 && left.Left is { Key: 1, IsRed: true }, "inserting [1, 2] should rotate left to root 2 with red left child 1");
         Assert.True(right.Key == 2 && right.Left is { IsRed: false } && right.Right is { IsRed: false }, "inserting [3, 2, 1] should rotate right and flip colors");
         Assert.True(combined.Key == 2 && combined.Left?.Key == 1 && combined.Right?.Key == 3, "inserting [3, 1, 2] should combine rotations around 2");
     }
