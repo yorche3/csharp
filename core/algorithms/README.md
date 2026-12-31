@@ -14,6 +14,7 @@ Los módulos de esta fase usan **indicadores de fallo compatibles con el lenguaj
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `dotnet test` + **xUnit** (solución `.slnx`) | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `dotnet test` + **xUnit** (solución `.slnx`) | 3 | ✅ |
 | [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `dotnet test` + **xUnit** (solución `.slnx`) | 35 | ✅ |
+| [`distributed_sort/`](distributed_sort/) | [09_Distributed_Sort](https://yorche3.github.io/programming_languages/core/algorithms/09_Distributed_Sort/) | `dotnet test` + **xUnit** (solución `.slnx`) | 8 | ✅ |
 
 ---
 
@@ -63,18 +64,30 @@ algorithms/
 │   │       └── DataStructuresAdvanced.Tests.csproj
 │   ├── .gitignore
 │   └── README.md
-└── efficient_sort/                   # 08_Efficient_Sort
-    ├── EfficientSort.slnx            # Solución .NET
+├── efficient_sort/                   # 08_Efficient_Sort
+│   ├── EfficientSort.slnx            # Solución .NET
+│   ├── src/
+│   │   └── EfficientSort/
+│   │       ├── EfficientSort.cs      # QuickSort, MergeSort, HeapSort, RedBlackTreeSort y helpers
+│   │       ├── RedBlackNode.cs       # Nodo LLRB propio
+│   │       ├── RedBlackTree.cs       # Envoltorio opaco del árbol
+│   │       └── EfficientSort.csproj
+│   ├── test/
+│   │   └── EfficientSort.Tests/
+│   │       ├── EfficientSortTests.cs # 10 métodos xUnit (35 ejecuciones)
+│   │       └── EfficientSort.Tests.csproj
+│   ├── .gitignore
+│   └── README.md
+└── distributed_sort/                 # 09_Distributed_Sort
+    ├── DistributedSort.slnx          # Solución .NET
     ├── src/
-    │   └── EfficientSort/
-    │       ├── EfficientSort.cs      # QuickSort, MergeSort, HeapSort, RedBlackTreeSort y helpers
-    │       ├── RedBlackNode.cs       # Nodo LLRB propio
-    │       ├── RedBlackTree.cs       # Envoltorio opaco del árbol
-    │       └── EfficientSort.csproj
+    │   └── DistributedSort/
+    │       ├── DistributedSort.cs    # CountingSort, RadixSort, BucketSort, ShellSort y helpers
+    │       └── DistributedSort.csproj
     ├── test/
-    │   └── EfficientSort.Tests/
-    │       ├── EfficientSortTests.cs # 10 métodos xUnit (35 ejecuciones)
-    │       └── EfficientSort.Tests.csproj
+    │   └── DistributedSort.Tests/
+    │       ├── DistributedSortTests.cs # 8 métodos xUnit
+    │       └── DistributedSort.Tests.csproj
     ├── .gitignore
     └── README.md
 ```
@@ -109,6 +122,9 @@ cd data_structures_advanced && dotnet test DataStructuresAdvanced.slnx
 
 # Efficient Sort Tests
 cd efficient_sort && dotnet test EfficientSort.slnx
+
+# Distributed Sort Tests
+cd distributed_sort && dotnet test DistributedSort.slnx
 ```
 
 ---
